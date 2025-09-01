@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bicicletas {{ categoria }} - Tienda de Bicicletas</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul>
+            <li><a href="{% url 'home' %}">Inicio</a></li>
+            <li class="dropdown">
+                <a href="#">Catálogo de Bicicletas ▼</a>
+                <div class="dropdown-content">
+                    <a href="{% url 'montana' %}">Bicicletas de Montaña</a>
+                    <a href="{% url 'electrica' %}">Bicicletas Eléctricas</a>
+                    <a href="{% url 'bmx' %}">Bicicletas BMX</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="header">
+        <h1>Bicicletas {{ categoria }}</h1>
+    </div>
+
+    <div class="container">
+        <div class="bici-grid">
+            {% for bici in bicis %}
+            <div class="bici-card">
+                <img src="{% static bici.foto %}" alt="{{ bici.modelo }}">
+                <div class="bici-info">
+                    <h3>{{ bici.modelo }}</h3>
+                    <p class="marca">Marca: {{ bici.marca }}</p>
+                    <p class="precio">{{ bici.precio }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+    </script>
+</body>
+</html>

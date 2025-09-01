@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Bicicletas</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul>
+            <li><a href="{% url 'home' %}">Inicio</a></li>
+            <li class="dropdown">
+                <a href="#">Catálogo de Bicicletas ▼</a>
+                <div class="dropdown-content">
+                    <a href="{% url 'montana' %}">Bicicletas de Montaña</a>
+                    <a href="{% url 'electrica' %}">Bicicletas Eléctricas</a>
+                    <a href="{% url 'bmx' %}">Bicicletas BMX</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="header">
+        <h1>Bienvenido a nuestra Tienda de Bicicletas</h1>
+        <p>Descubre nuestra selección de bicicletas de alta calidad</p>
+    </div>
+
+    <div class="container">
+        <div class="bici-grid">
+            <div class="bici-card">
+                <img src="{% static 'img/montaña1.jpg' %}" alt="Bicicleta de Montaña">
+                <div class="bici-info">
+                    <h3>Bicicletas de Montaña</h3>
+                    <p>Explora nuevos senderos con nuestras bicicletas de montaña</p>
+                    <a href="{% url 'montana' %}">Ver más</a>
+                </div>
+            </div>
+            <div class="bici-card">
+                <img src="{% static 'img/electrica1.webp' %}" alt="Bicicleta Eléctrica">
+                <div class="bici-info">
+                    <h3>Bicicletas Eléctricas</h3>
+                    <p>Descubre el poder de las bicicletas eléctricas</p>
+                    <a href="{% url 'electrica' %}">Ver más</a>
+                </div>
+            </div>
+            <div class="bici-card">
+                <img src="{% static 'img/bmx1.webp' %}" alt="Bicicleta BMX">
+                <div class="bici-info">
+                    <h3>Bicicletas BMX</h3>
+                    <p>Domina el estilo libre con nuestras BMX</p>
+                    <a href="{% url 'bmx' %}">Ver más</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+    </script>
+</body>
+</html>
